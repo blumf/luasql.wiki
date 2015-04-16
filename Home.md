@@ -28,15 +28,32 @@ Methods
  - `conn:commit()`
   -  Commits the current transaction. This feature might not work on database systems that do not implement transactions.
     Returns: true in case of success and false when the operation could not be performed or when it is not implemented.
- - `conn:execute(statement)`
-  -  Executes the given SQL statement.
+ - `conn:execute(statement[, parameters])`
+  -  Executes the given SQL statement, using the optional parameters table (see Statement section below)
+
     Returns: a cursor object if there are results, or the number of rows affected by the command otherwise.
  - `conn:rollback()`
   -  Rolls back the current transaction. This feature might not work on database systems that do not implement transactions.
+
     Returns: true in case of success and false when the operation could not be performed or when it is not implemented.
  - `conn:setautocommit(boolean)`
   -  Turns on or off the "auto commit" mode. This feature might not work on database systems that do not implement transactions. On database systems that do not have the concept of "auto commit mode", but do implement transactions, this mechanism is implemented by the driver.
+
     Returns: true in case of success and false when the operation could not be performed or when it is not implemented.
+
+### Statement Objects
+
+A statement object represents a pre-prepared SQL command awaiting parameters to execute
+
+ - `stmt:execute([parameters])`
+  - Executes the statement, using the passed table of parameters
+
+    Because database engines differ on how parameters are specified in SQL commands the form of the parameters table will depend on the driver used; it may be a simple array of value, or a map of param names to values.
+
+    Returns: a cursor object if there are results, or the number of rows affected by the command otherwise.
+
+ - `stmt:getparamtypes()`
+  - Returns: a table of all required parameters and their types.
 
 ### Cursor Objects
 
@@ -45,6 +62,7 @@ Methods
 
  - `cur:close()`
   -  Closes this cursor.
+
     Returns: true in case of success and false when the object is already closed.
  - `cur:fetch([table[,modestring]])`
   -  Retrieves the next row of results.
