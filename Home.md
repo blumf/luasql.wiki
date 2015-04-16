@@ -32,10 +32,10 @@ Methods
  - `conn:prepare(statement)`
   - Prepares a statement object ready for parametrised queries.
 
-   Returns: a statement object
+    Returns: a statement object
 
  - `conn:execute(statement[, parameters])`
-  -  Executes the given SQL statement, using the optional parameters table (see Statement section below)
+  - Executes the given SQL statement, using the optional parameters table (see Statement section below)
 
     Returns: a cursor object if there are results, or the number of rows affected by the command otherwise.
  - `conn:rollback()`
@@ -111,42 +111,59 @@ Besides the basic functionality provided by all drivers, the Postgres driver als
 Besides the basic functionality provided by all drivers, the MySQL driver also offers these extra features:
 
  - `env:connect(sourcename[,username[,password[,hostname[,port]]]])`
-  -  In the MySQL driver, this method adds two optional parameters that indicate the hostname and port to connect.
+  - In the MySQL driver, this method adds two optional parameters that indicate the hostname and port to connect.
     See also: environment objects
+
     Returns: a connection object
  - `conn:escape(str)`
-  -  Escape especial characters in the given string according to the connection's character set.
+  - Escape especial characters in the given string according to the connection's character set.
+
     See also: Official documentation of function mysql_real_escape_string
+
     Returns: the escaped string. 
  - `conn:getlastautoid()`
-  -  Obtains the value generated for an AUTO_INCREMENT column by the previous INSERT or UPDATE statement.
+  - Obtains the value generated for an AUTO_INCREMENT column by the previous INSERT or UPDATE statement.
     See also: Official documentation of function mysql_insert_id for versions 4.0, 5.1 and 6.0
+
     Returns: the number of the last value generated for an AUTO_INCREMENT column. 
  - `cur:numrows()`
-  -  See also: cursor objects
+  - See also: cursor objects
+
     Returns: the number of rows in the query result.
 
 Notes:
 
 This driver is compatible with versions 4.0, 4.1 and 5.0 of the MySQL API. Only from version 4.1 MySQL provides support for transactions by using BDB or INNODB tables. Therefore, with version 4.0 or without one of these types of tables, the methods commit, rollback and setautocommit will not work.
 
-If you are using LuaSQL 2.0, cur:numrows() is available only in version 2.0.2 or later.
-Oracle Extensions
+If you are using LuaSQL 2.0, `cur:numrows()` is available only in version 2.0.2 or later.
+
+### Oracle Extensions
 
 Besides the basic functionality provided by all drivers, the Oracle driver also offers this extra feature:
 
- - `cur:numrows()
-  -  See also: cursor objects
+ - `cur:numrows()`
+  - See also: cursor objects
+
     Returns: the number of rows in the query result.
 
 ### SQLite3 Extensions
 
 Besides the basic functionality provided by all drivers, the SQLite3 driver also offers this extra feature:
  - `env:connect(sourcename[,locktimeout])`
-  -  In the SQLite3 driver, this method adds an optional parameter that indicate the amount of milisseconds to wait for a write lock if one cannot be obtained immediately.
+  - In the SQLite3 driver, this method adds an optional parameter that indicate the amount of milisseconds to wait for a write lock if one cannot be obtained immediately.
+
     See also: environment objects
+
     Returns: a connection object
  - `conn:escape(str)`
-  -  Escape especial characters in the given string according to the connection's character set.
+  - Escape especial characters in the given string according to the connection's character set.
     See also: Official documentation of function sqlite3_mprintf
+
+    Returns: the escaped string. 
+
+### Firebird Extensions
+
+ - `conn:escape(str)
+  - Escapes text so it can be safely embedded in SQL commands
+
     Returns: the escaped string. 
