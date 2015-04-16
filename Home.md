@@ -28,6 +28,12 @@ Methods
  - `conn:commit()`
   -  Commits the current transaction. This feature might not work on database systems that do not implement transactions.
     Returns: true in case of success and false when the operation could not be performed or when it is not implemented.
+
+ - `conn:prepare(statement)`
+  - Prepares a statement object ready for parametrised queries.
+
+   Returns: a statement object
+
  - `conn:execute(statement[, parameters])`
   -  Executes the given SQL statement, using the optional parameters table (see Statement section below)
 
