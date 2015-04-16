@@ -12,9 +12,22 @@ An environment object is created by calling the driver's initialization function
  - `env:close()`
   - Closes the environment env. Only successful if all connections pertaining to it were closed first.
     Returns: true in case of success; false when the object is already closed.
+ - `env:connect(conn_details)`
+  - Connects to a data source specified with details given in the `conn_details` table
+
+    Standard options are:
+    - `source` : The database path/name
+    - `user` : User name to connect with
+    - `password` : User password
+
+    Other options will be available specific to the driver used.
+
+    Returns: a connection object.
  - `env:connect(sourcename[,username[,password]])`
   - Connects to a data source specified in sourcename using username and password if they are supplied.
+
     The sourcename may vary according to each driver. Some use a simple database name, like PostgreSQL, MySQL and SQLite; the ODBC driver expects the name of the DSN; the Oracle driver expects the service name; See also: PostgreSQL, and MySQL extensions.
+
     Returns: a connection object.
 
 ### Connection Objects
@@ -163,7 +176,23 @@ Besides the basic functionality provided by all drivers, the SQLite3 driver also
 
 ### Firebird Extensions
 
- - `conn:escape(str)
+ - `env:connect(conn_details)`
+  - Extra options:
+    - `charset` : The character set to use with the connect (def: 'UTF8')
+
+      (list of supported values can be found in the RDB$CHARACTER_SETS table)
+    - `dialect` : The SQL dialect used (def: 3)
+ - `conn:escape(str)`
   - Escapes text so it can be safely embedded in SQL commands
 
     Returns: the escaped string. 
+
+### ODBC Extensions
+
+ - `env:connect(conn_details)`
+  - Extra options:
+    - `dsn` : Used instead of usual `source`,`user`,`password` values.
+
+      Allows full specification of the ODBC connection without needing a DSN entry in ODBCAD32/ODBC.INI, e.g.
+
+      `con = env:connect{dsn=[[DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=C:\work\my_db.accdb]]}`
