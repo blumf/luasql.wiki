@@ -196,3 +196,6 @@ Besides the basic functionality provided by all drivers, the SQLite3 driver also
       Allows full specification of the ODBC connection without needing a DSN entry in ODBCAD32/ODBC.INI, e.g.
 
       `con = env:connect{dsn=[[DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=C:\work\my_db.accdb]]}`
+
+ - `stmt:getparamtypes()`
+  - Apparently, not all ODBC drivers support `SQLDescribeParam`, so you may well not receive a table from this call
