@@ -197,5 +197,18 @@ Besides the basic functionality provided by all drivers, the SQLite3 driver also
 
       `con = env:connect{dsn=[[DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=C:\work\my_db.accdb]]}`
 
+ - `env:drivers()`
+  - Returns an array of available drivers and their attributes (ref: ODBC's `SQLDrivers` API)
+
+            luasql = require"luasql.odbc"
+            env = luasql.odbc()
+            drv = assert(env:drivers())
+            for i,d in pairs(drv) do
+            	print("Driver : "..i, d.driver)
+            	for a,v in pairs(d.attr) do
+            		print("",a," =",v)
+            	end
+            end
+
  - `stmt:getparamtypes()`
   - Apparently, not all ODBC drivers support `SQLDescribeParam`, so you may well not receive a table from this call
